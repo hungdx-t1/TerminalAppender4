@@ -132,8 +132,8 @@ public abstract class SimpleTerminalConsole {
                 try {
                     line = reader.readLine("> ");
                 } catch (EndOfFileException ignored) {
-                    // Continue reading after EOT
-                    continue;
+                    // Ctrl+D / end-of-input: stop the command reader cleanly.
+                    break;
                 }
 
                 if (line == null) {
@@ -150,11 +150,10 @@ public abstract class SimpleTerminalConsole {
     }
 
     private void readCommands(InputStream in) throws IOException {
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(in))) {
-            String line;
-            while (isRunning() && (line = reader.readLine()) != null) {
-                processInput(line);
-            }
+        BufferedReader reader = new BufferedReader(new InputStreamReader(in));
+        String line;
+        while (isRunning() && (line = reader.readLine()) != null) {
+            processInput(line);
         }
     }
 

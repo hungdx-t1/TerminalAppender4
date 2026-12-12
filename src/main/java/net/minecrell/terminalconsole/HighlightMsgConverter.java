@@ -71,8 +71,8 @@ public class HighlightMsgConverter extends LogEventPatternConverter {
      */
     @Nullable
     public static HighlightMsgConverter newInstance(Configuration config, String[] options) {
-        if (options.length != 1) {
-            LOGGER.error("Incorrect number of options on highlightMsg. Expected 1 received " + options.length);
+        if (options.length < 1 || options.length > 2) {
+            LOGGER.error("Incorrect number of options on highlightMsg. Expected 1 or 2, received " + options.length);
             return null;
         }
         if (options[0] == null) {

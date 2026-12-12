@@ -19,7 +19,7 @@ import org.jline.terminal.Terminal;
 import org.jline.terminal.TerminalBuilder;
 
 /**
- * An {@link Appender} that uses the JLine 3.x {@link Terminal} to print messages
+ * An {@link Appender} that uses the JLine 4 {@link Terminal} to print messages
  * to the console.
  *
  * <p>The JLine {@link Terminal} extends the regular console output with support
