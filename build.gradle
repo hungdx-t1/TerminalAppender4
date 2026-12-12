@@ -3,45 +3,57 @@ plugins {
     id 'maven-publish'
 }
 
-base.archivesName = project.name.toLowerCase()
-
-java.toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+group = 'net.minecrell'
+version = '1.5.0'
+description = 'Log4j2 terminal appender powered by JLine 4. Allows extending command line apps using colors and command completion'
 
 repositories {
     mavenCentral()
 }
 
-dependencies {
-    api 'org.apache.logging.log4j:log4j-core:2.26.1'
-    annotationProcessor 'org.apache.logging.log4j:log4j-core:2.26.1'
-    api 'org.jline:jline-reader:4.7.1'
-    api 'org.jline:jline-terminal:4.7.1'
-    compileOnly 'org.checkerframework:checker-qual:4.5.0'
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+    withSourcesJar()
+    withJavadocJar()
 }
 
-java {
-    withSourcesJar()
+dependencies {
+    // Public API types from Log4j Core and JLine appear in this library's API.
+    api 'org.apache.logging.log4j:log4j-core:2.26.1'
+    api 'org.jline:jline-reader:4.7.1'
+    api 'org.jline:jline-terminal:4.7.1'
+
+    // Native terminal provider for real interactive terminals.
+    runtimeOnly 'org.jline:jline-terminal-jni:4.7.1'
+
+    compileOnly 'org.checkerframework:checker-qual:4.5.0'
+    compileOnly 'org.checkerframework:checker-qual-android:4.5.0'
+    annotationProcessor 'org.apache.logging.log4j:log4j-core:2.26.1'
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.warnings = false
+    options.release = 25
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+    options.addStringOption('Xdoclint:none', '-quiet')
 }
 
 publishing {
     publications {
         maven(MavenPublication) {
-            groupId project.group
-            artifactId project.name.toLowerCase()
-            version project.version
             from components.java
+            artifactId = 'terminalconsoleappender-jline4'
         }
     }
-
     repositories {
         mavenLocal()
-
         maven {
+            name = 'localBuild'
             url = layout.buildDirectory.dir('repo')
         }
     }
