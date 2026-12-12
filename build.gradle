@@ -5,19 +5,18 @@ plugins {
 
 base.archivesName = project.name.toLowerCase()
 
-java.toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+java.toolchain.languageVersion.set(JavaLanguageVersion.of(8))
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    api 'org.apache.logging.log4j:log4j-core:2.26.0'
-    annotationProcessor 'org.apache.logging.log4j:log4j-core:2.26.0'
-
-    api 'org.jline:jline-reader:3.20.0'
-
-    compileOnly 'org.checkerframework:checker-qual:3.17.0'
+    api 'org.apache.logging.log4j:log4j-core:2.26.1'
+    annotationProcessor 'org.apache.logging.log4j:log4j-core:2.26.1'
+    api 'org.jline:jline-reader:4.7.1'
+    api 'org.jline:jline-terminal:4.7.1'
+    compileOnly 'org.checkerframework:checker-qual:4.5.0'
 }
 
 java {
