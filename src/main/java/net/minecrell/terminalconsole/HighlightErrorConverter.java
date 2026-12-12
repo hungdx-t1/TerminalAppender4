@@ -1,6 +1,8 @@
 package net.minecrell.terminalconsole;
 
 import java.util.List;
+
+import net.minecrell.terminalconsole.ansi.AnsiStyle;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.core.LogEvent;
 import org.apache.logging.log4j.core.config.Configuration;
@@ -33,11 +35,6 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 @ConverterKeys({ "highlightError" })
 @PerformanceSensitive("allocation")
 public final class HighlightErrorConverter extends LogEventPatternConverter {
-
-    private static final String ANSI_RESET = "\u001B[m";
-    private static final String ANSI_ERROR = "\u001B[31;1m"; // Bold Red
-    private static final String ANSI_WARN = "\u001B[33;1m"; // Bold Yellow
-
     private final List<PatternFormatter> formatters;
 
     /**
@@ -45,7 +42,7 @@ public final class HighlightErrorConverter extends LogEventPatternConverter {
      *
      * @param formatters The pattern formatters to generate the text to highlight
      */
-    protected HighlightErrorConverter(List<PatternFormatter> formatters) {
+    private HighlightErrorConverter(List<PatternFormatter> formatters) {
         super("highlightError", null);
         this.formatters = formatters;
     }
@@ -55,10 +52,10 @@ public final class HighlightErrorConverter extends LogEventPatternConverter {
         if (TerminalConsoleAppender.isAnsiSupported()) {
             Level level = event.getLevel();
             if (level.isMoreSpecificThan(Level.ERROR)) {
-                format(ANSI_ERROR, event, toAppendTo);
+                format(AnsiStyle.ERROR, event, toAppendTo);
                 return;
             } else if (level.isMoreSpecificThan(Level.WARN)) {
-                format(ANSI_WARN, event, toAppendTo);
+                format(AnsiStyle.WARN, event, toAppendTo);
                 return;
             }
         }
@@ -69,12 +66,12 @@ public final class HighlightErrorConverter extends LogEventPatternConverter {
         }
     }
 
+    @SuppressWarnings("ForLoopReplaceableByForEach")
     private void format(String style, LogEvent event, StringBuilder toAppendTo) {
         int start = toAppendTo.length();
         toAppendTo.append(style);
         int end = toAppendTo.length();
 
-        //noinspection ForLoopReplaceableByForEach
         for (int i = 0, size = formatters.size(); i < size; i++) {
             formatters.get(i).format(event, toAppendTo);
         }
@@ -84,7 +81,7 @@ public final class HighlightErrorConverter extends LogEventPatternConverter {
             toAppendTo.setLength(start);
         } else {
             // Append reset code after the line
-            toAppendTo.append(ANSI_RESET);
+            toAppendTo.append(AnsiStyle.RESET);
         }
     }
 
@@ -108,7 +105,7 @@ public final class HighlightErrorConverter extends LogEventPatternConverter {
      */
     public static @Nullable HighlightErrorConverter newInstance(Configuration config, String[] options) {
         if (options.length != 1) {
-            LOGGER.error("Incorrect number of options on highlightError. Expected 1 received " + options.length);
+            LOGGER.error("Incorrect number of options on highlightError. Expected 1 received {}", options.length);
             return null;
         }
         if (options[0] == null) {

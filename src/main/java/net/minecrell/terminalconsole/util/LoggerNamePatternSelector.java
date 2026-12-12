@@ -19,8 +19,6 @@ import org.apache.logging.log4j.core.pattern.PatternParser;
 import org.apache.logging.log4j.util.PerformanceSensitive;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-// TODO: Consider moving this into a separate project
-
 /**
  * A {@link PatternSelector} that selects patterns based on the logger name.
  * Can be used to log messages from different loggers using different patterns.
@@ -41,29 +39,6 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 @Plugin(name = "LoggerNamePatternSelector", category = Node.CATEGORY, elementType = PatternSelector.ELEMENT_TYPE)
 @PerformanceSensitive("allocation")
 public final class LoggerNamePatternSelector implements PatternSelector {
-
-    private static class LoggerNameSelector {
-
-        private final String name;
-        private final boolean isPackage;
-        private final PatternFormatter[] formatters;
-
-        LoggerNameSelector(String name, PatternFormatter[] formatters) {
-            this.name = name;
-            this.isPackage = name.endsWith(".");
-            this.formatters = formatters;
-        }
-
-        PatternFormatter[] get() {
-            return this.formatters;
-        }
-
-        boolean test(String s) {
-            return this.isPackage ? s.startsWith(this.name) : s.equals(this.name);
-        }
-
-    }
-
     private final PatternFormatter[] defaultFormatters;
     private final List<LoggerNameSelector> formatters = new ArrayList<>();
 
@@ -79,8 +54,8 @@ public final class LoggerNamePatternSelector implements PatternSelector {
      *     disable ANSI escape codes
      * @param config The configuration
      */
-    protected LoggerNamePatternSelector(String defaultPattern, PatternMatch[] properties,
-            boolean alwaysWriteExceptions, boolean disableAnsi, boolean noConsoleNoAnsi, Configuration config) {
+    private LoggerNamePatternSelector(String defaultPattern, PatternMatch[] properties,
+                                      boolean alwaysWriteExceptions, boolean disableAnsi, boolean noConsoleNoAnsi, Configuration config) {
         PatternParser parser = PatternLayout.createPatternParser(config);
         PatternFormatter[] emptyFormatters = new PatternFormatter[0];
         this.defaultFormatters = parser.parse(defaultPattern, alwaysWriteExceptions, disableAnsi, noConsoleNoAnsi)

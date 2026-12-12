@@ -1,6 +1,8 @@
 package net.minecrell.terminalconsole;
 
 import java.util.List;
+
+import net.minecrell.terminalconsole.ansi.AnsiStyle;
 import org.apache.logging.log4j.core.LogEvent;
 import org.apache.logging.log4j.core.config.Configuration;
 import org.apache.logging.log4j.core.config.plugins.Plugin;
@@ -58,10 +60,7 @@ public final class MinecraftFormattingConverter extends LogEventPatternConverter
      * or stripped from the console output.</p>
      */
     public static final String KEEP_FORMATTING_PROPERTY = TerminalConsoleAppender.PROPERTY_PREFIX + ".keepMinecraftFormatting";
-
     private static final boolean KEEP_FORMATTING = PropertiesUtil.getProperties().getBooleanProperty(KEEP_FORMATTING_PROPERTY);
-
-    static final String ANSI_RESET = "\u001B[m";
 
     private static final char COLOR_CHAR = '§';
     private static final String LOOKUP = "0123456789abcdefklmnor";
@@ -88,7 +87,7 @@ public final class MinecraftFormattingConverter extends LogEventPatternConverter
             "\u001B[9m",       // Strikethrough §m
             "\u001B[4m",       // Underline §n
             "\u001B[3m",       // Italic §o
-            ANSI_RESET,        // Reset §r
+            AnsiStyle.RESET,        // Reset §r
     };
 
     private final boolean ansi;
@@ -100,7 +99,7 @@ public final class MinecraftFormattingConverter extends LogEventPatternConverter
      * @param formatters The pattern formatters to generate the text to manipulate
      * @param strip If true, the converter will strip all formatting codes
      */
-    protected MinecraftFormattingConverter(List<PatternFormatter> formatters, boolean strip) {
+    private MinecraftFormattingConverter(List<PatternFormatter> formatters, boolean strip) {
         super("minecraftFormatting", null);
         this.formatters = formatters;
         this.ansi = !strip;
@@ -152,7 +151,7 @@ public final class MinecraftFormattingConverter extends LogEventPatternConverter
 
         result.append(s, pos, s.length());
         if (ansi) {
-            result.append(ANSI_RESET);
+            result.append(AnsiStyle.RESET);
         }
     }
 
@@ -168,7 +167,7 @@ public final class MinecraftFormattingConverter extends LogEventPatternConverter
      */
     public static @Nullable MinecraftFormattingConverter newInstance(Configuration config, String[] options) {
         if (options.length < 1 || options.length > 2) {
-            LOGGER.error("Incorrect number of options on minecraftFormatting. Expected at least 1, max 2 received " + options.length);
+            LOGGER.error("Incorrect number of options on minecraftFormatting. Expected at least 1, max 2 received {}", options.length);
             return null;
         }
         if (options[0] == null) {
@@ -181,5 +180,4 @@ public final class MinecraftFormattingConverter extends LogEventPatternConverter
         boolean strip = options.length > 1 && "strip".equals(options[1]);
         return new MinecraftFormattingConverter(formatters, strip);
     }
-
 }

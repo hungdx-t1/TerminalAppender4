@@ -1,6 +1,8 @@
 package net.minecrell.terminalconsole;
 
 import java.util.List;
+
+import net.minecrell.terminalconsole.ansi.AnsiStyle;
 import org.apache.logging.log4j.core.LogEvent;
 import org.apache.logging.log4j.core.config.Configuration;
 import org.apache.logging.log4j.core.config.plugins.Plugin;
@@ -19,7 +21,6 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 @PerformanceSensitive("allocation")
 public class HighlightMsgConverter extends LogEventPatternConverter {
     public static final String KEEP_FORMATTING_PROPERTY = "terminal.keepMinecraftFormatting";
-    private static final String ANSI_RESET = "\u001B[m";
     private static final boolean KEEP_FORMATTING = PropertiesUtil.getProperties().getBooleanProperty(KEEP_FORMATTING_PROPERTY);
     private static final char COLOR_CHAR = '§'; //
     private static final String LOOKUP = "0123456789abcdefklmnor";
@@ -45,7 +46,7 @@ public class HighlightMsgConverter extends LogEventPatternConverter {
             "\u001B[9m",       // Strikethrough m
             "\u001B[4m",       // Underline n
             "\u001B[3m",       // Italic o
-            ANSI_RESET,        // Reset r
+            AnsiStyle.RESET,        // Reset r
     };
     private final boolean ansi;
     private final List<PatternFormatter> formatters;
@@ -115,7 +116,7 @@ public class HighlightMsgConverter extends LogEventPatternConverter {
 
         result.append(s, pos, s.length());
         if (ansi) {
-            result.append(ANSI_RESET);
+            result.append(AnsiStyle.RESET);
         }
     }
 

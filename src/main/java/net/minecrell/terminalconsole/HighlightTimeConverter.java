@@ -1,6 +1,8 @@
 package net.minecrell.terminalconsole;
 
 import java.util.List;
+
+import net.minecrell.terminalconsole.ansi.AnsiStyle;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.core.LogEvent;
 import org.apache.logging.log4j.core.config.Configuration;
@@ -14,21 +16,10 @@ import org.apache.logging.log4j.core.pattern.PatternParser;
 import org.apache.logging.log4j.util.PerformanceSensitive;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-/**
- * @author Mgazul
- * @date 2020/3/31 13:08
- */
 @Plugin(name = "highlightTime", category = PatternConverter.CATEGORY)
 @ConverterKeys({"highlightTime"})
 @PerformanceSensitive("allocation")
 public class HighlightTimeConverter extends LogEventPatternConverter {
-    private static final String ANSI_RESET = "\u001B[39;0m";
-    private static final String ANSI_ERROR = "\u001B[36;1m";
-    private static final String ANSI_WARN = "\u001B[36;1m";
-    private static final String ANSI_INFO = "\u001B[36;1m";
-    private static final String ANSI_FATAL = "\u001B[36;1m";
-    private static final String ANSI_TRACE = "\u001B[36;1m";
-
     private final List<PatternFormatter> formatters;
 
     /**
@@ -52,7 +43,7 @@ public class HighlightTimeConverter extends LogEventPatternConverter {
     @Nullable
     public static HighlightTimeConverter newInstance(Configuration config, String[] options) {
         if (options.length != 1) {
-            LOGGER.error("Incorrect number of options on highlightTime. Expected 1 received " + options.length);
+            LOGGER.error("Incorrect number of options on highlightTime. Expected 1 received {}", options.length);
             return null;
         }
         if (options[0] == null) {
@@ -70,19 +61,19 @@ public class HighlightTimeConverter extends LogEventPatternConverter {
         if (TerminalConsoleAppender.isAnsiSupported()) {
             Level level = event.getLevel();
             if (level.isMoreSpecificThan(Level.ERROR)) {
-                format(ANSI_ERROR, event, toAppendTo);
+                format(AnsiStyle.TIME, event, toAppendTo);
                 return;
             } else if (level.isMoreSpecificThan(Level.WARN)) {
-                format(ANSI_WARN, event, toAppendTo);
+                format(AnsiStyle.TIME, event, toAppendTo);
                 return;
             } else if (level.isMoreSpecificThan(Level.INFO)) {
-                format(ANSI_INFO, event, toAppendTo);
+                format(AnsiStyle.TIME, event, toAppendTo);
                 return;
             } else if (level.isMoreSpecificThan(Level.FATAL)) {
-                format(ANSI_FATAL, event, toAppendTo);
+                format(AnsiStyle.TIME, event, toAppendTo);
                 return;
             } else if (level.isMoreSpecificThan(Level.TRACE)) {
-                format(ANSI_TRACE, event, toAppendTo);
+                format(AnsiStyle.TIME, event, toAppendTo);
                 return;
             }
         }
@@ -108,7 +99,7 @@ public class HighlightTimeConverter extends LogEventPatternConverter {
             toAppendTo.setLength(start);
         } else {
             // Append reset code after the line
-            toAppendTo.append(ANSI_RESET);
+            toAppendTo.append(AnsiStyle.RESET_FOREGROUND);
         }
     }
 
