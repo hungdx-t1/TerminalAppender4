@@ -19,6 +19,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 @Plugin(name = "highlightLevel", category = PatternConverter.CATEGORY)
 @ConverterKeys({"highlightLevel"})
 @PerformanceSensitive("allocation")
+@SuppressWarnings("unused")
 public class HighlightLevelConverter extends LogEventPatternConverter {
     private final List<PatternFormatter> formatters;
 

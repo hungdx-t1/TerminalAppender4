@@ -19,6 +19,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 @Plugin(name = "highlightTime", category = PatternConverter.CATEGORY)
 @ConverterKeys({"highlightTime"})
 @PerformanceSensitive("allocation")
+@SuppressWarnings("unused")
 public class HighlightTimeConverter extends LogEventPatternConverter {
     private final List<PatternFormatter> formatters;
 

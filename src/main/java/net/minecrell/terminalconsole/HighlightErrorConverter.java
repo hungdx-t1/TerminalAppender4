@@ -34,6 +34,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 @Plugin(name = "highlightError", category = PatternConverter.CATEGORY)
 @ConverterKeys({ "highlightError" })
 @PerformanceSensitive("allocation")
+@SuppressWarnings({"ForLoopReplaceableByForEach", "unused"})
 public final class HighlightErrorConverter extends LogEventPatternConverter {
     private final List<PatternFormatter> formatters;
 
@@ -60,13 +61,11 @@ public final class HighlightErrorConverter extends LogEventPatternConverter {
             }
         }
 
-        //noinspection ForLoopReplaceableByForEach
         for (int i = 0, size = formatters.size(); i < size; i++) {
             formatters.get(i).format(event, toAppendTo);
         }
     }
 
-    @SuppressWarnings("ForLoopReplaceableByForEach")
     private void format(String style, LogEvent event, StringBuilder toAppendTo) {
         int start = toAppendTo.length();
         toAppendTo.append(style);
@@ -117,5 +116,4 @@ public final class HighlightErrorConverter extends LogEventPatternConverter {
         List<PatternFormatter> formatters = parser.parse(options[0]);
         return new HighlightErrorConverter(formatters);
     }
-
 }

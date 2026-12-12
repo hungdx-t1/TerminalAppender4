@@ -65,31 +65,6 @@ public final class MinecraftFormattingConverter extends LogEventPatternConverter
     private static final char COLOR_CHAR = '§';
     private static final String LOOKUP = "0123456789abcdefklmnor";
 
-    private static final String[] ansiCodes = new String[] {
-            "\u001B[0;30m", // Black §0
-            "\u001B[0;34m", // Dark Blue §1
-            "\u001B[0;32m", // Dark Green §2
-            "\u001B[0;36m", // Dark Aqua §3
-            "\u001B[0;31m", // Dark Red §4
-            "\u001B[0;35m", // Dark Purple §5
-            "\u001B[0;33m", // Gold §6
-            "\u001B[0;37m", // Gray §7
-            "\u001B[0;30;1m",  // Dark Gray §8
-            "\u001B[0;34;1m",  // Blue §9
-            "\u001B[0;32;1m",  // Green §a
-            "\u001B[0;36;1m",  // Aqua §b
-            "\u001B[0;31;1m",  // Red §c
-            "\u001B[0;35;1m",  // Light Purple §d
-            "\u001B[0;33;1m",  // Yellow §e
-            "\u001B[0;37;1m",  // White §f
-            "\u001B[5m",       // Obfuscated §k
-            "\u001B[21m",      // Bold §l
-            "\u001B[9m",       // Strikethrough §m
-            "\u001B[4m",       // Underline §n
-            "\u001B[3m",       // Italic §o
-            AnsiStyle.RESET,        // Reset §r
-    };
-
     private final boolean ansi;
     private final List<PatternFormatter> formatters;
 
@@ -139,7 +114,7 @@ public final class MinecraftFormattingConverter extends LogEventPatternConverter
                     result.append(s, pos, next);
                 }
                 if (ansi) {
-                    result.append(ansiCodes[format]);
+                    result.append(AnsiStyle.MINECRAFT_ANSI_CODES[format]);
                 }
                 pos = next += 2;
             } else {
